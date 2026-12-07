@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B -m unittest discover
+expected=$(python3 -B -c 'from tests.examples import EXAMPLES; print(next(e[5] for e in EXAMPLES if e[0] == "clean-html-refused"), end="")')
+actual=$(python3 -B -m accept_neg_check --file samples/clean-html-refused.txt --offer text/html --offer application/json)
+[[ "$actual" == "$expected" ]]
+expected=$(python3 -B -c 'from tests.examples import EXAMPLES; print(next(e[5] for e in EXAMPLES if e[0] == "fail-empty"), end="")')
+status=0
+actual=$(python3 -B -m accept_neg_check --file samples/fail-empty.txt --offer text/html --offer application/json) || status=$?
+[[ "$status" == 1 && "$actual" == "$expected" ]]

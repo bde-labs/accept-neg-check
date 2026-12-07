@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "accept-neg-check"
+version = "0.1.0"
+description = "Show which Accept range sets each offer weight, and where other readers disagree."
+requires-python = ">=3.9"
+license = "MIT"
+dependencies = []
+keywords = ["http", "accept", "media-type", "content-negotiation", "rfc9110", "qvalue"]
+
+[project.urls]
+Homepage = "https://github.com/bde-labs/accept-neg-check"
+Issues = "https://github.com/bde-labs/accept-neg-check/issues"
+
+[project.scripts]
+accept-neg-check = "accept_neg_check.cli:main"
+
+[tool.setuptools]
+packages = ["accept_neg_check"]
